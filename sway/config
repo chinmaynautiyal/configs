@@ -1,0 +1,191 @@
+### ------------------------------------------------------------
+###  BASIC VARIABLES / MOD KEY
+### ------------------------------------------------------------
+
+# Use the Super/Windows key as the main modifier
+set $mod Mod4
+
+# Terminal & launcher
+set $term alacritty
+set $launcher wofi --show drun
+
+# Workspaces (simple numeric, like Regolith)
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+### ------------------------------------------------------------
+###  OUTPUT / MONITORS (simple defaults)
+### ------------------------------------------------------------
+
+# Let Sway auto-detect monitors. You can customize per output later, e.g.:
+# output HDMI-A-1 resolution 2560x1440 position 0,0 scale 1.25
+# output eDP-1 scale 1.5
+
+### ------------------------------------------------------------
+###  LOOK & FEEL (Regolith-ish)
+### ------------------------------------------------------------
+
+font pango:JetBrains Mono 11
+
+# Gaps similar to i3-gaps / Regolith feel
+gaps inner 8
+gaps outer 16
+smart_borders on
+
+# Border colors (simple, readable)
+#client.focused          #88c0d0 #88c0d0 #2e3440 #88c0d0
+#client.unfocused        #4c566a #4c566a #2e3440 #4c566a
+#client.focused_inactive #4c566a #4c566a #2e3440 #4c566a
+#client.urgent           #bf616a #bf616a #2e3440 #bf616a
+
+# Background
+#exec_always --no-startup-id swaybg -i ~/Pictures/wallpaper.jpg -m fill
+
+### ------------------------------------------------------------
+###  STARTUP APPS
+### ------------------------------------------------------------
+
+# Status bar
+exec_always --no-startup-id waybar
+
+# Notifications
+exec_always --no-startup-id mako
+
+### ------------------------------------------------------------
+###  INPUT CONFIG
+### ------------------------------------------------------------
+
+input * {
+    xkb_layout us
+}
+
+# Touchpad (if present)
+#input type:touchpad {
+#    tap enabled
+#    natural_scroll enabled
+#    scroll_factor 1.0
+#}
+
+### ------------------------------------------------------------
+###  KEYBINDINGS: CORE (Regolith-style)
+### ------------------------------------------------------------
+
+# Launch terminal
+bindsym $mod+Return exec $term
+
+# App launcher
+bindsym $mod+space exec $launcher
+
+# Close focused window
+bindsym $mod+Shift+q kill
+
+# Reload Sway
+bindsym $mod+Shift+c reload
+
+# Quit Sway
+bindsym $mod+Shift+e exec "swaymsg exit"
+
+# Change focus (Vim-style, like many Regolith configs)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Split containers
+bindsym $mod+v splitv
+bindsym $mod+b splith
+
+# Toggle fullscreen
+bindsym $mod+f fullscreen toggle
+
+# Toggle floating
+bindsym $mod+Shift+space floating toggle
+
+# Focus parent / child (useful for complex layouts)
+bindsym $mod+a focus parent
+bindsym $mod+d focus child
+
+### ------------------------------------------------------------
+###  WORKSPACES
+### ------------------------------------------------------------
+
+# Switch to workspace
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+### Optional: move container *and follow* (like dragging workspace)
+# bindsym $mod+Ctrl+1 move container to workspace $ws1; workspace $ws1
+# ... etc
+
+### ------------------------------------------------------------
+###  VOLUME / BRIGHTNESS (laptop-friendly)
+### ------------------------------------------------------------
+
+# Volume
+#bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+#bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+#bindsym XF86AudioMute        exec --no-startup-id pactl set-sink-mute   @DEFAULT_SINK@ toggle
+
+# Brightness (requires brightnessctl)
+#bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5%
+#bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+### ------------------------------------------------------------
+###  SCREENSHOTS
+### ------------------------------------------------------------
+
+# Area screenshot → ~/Pictures/Screenshots/screenshot-<timestamp>.png
+bindsym Print exec sh -c 'mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" ~/Pictures/Screenshots/screenshot-$(date +%s).png'
+
+### ------------------------------------------------------------
+###  FLOATING RULES / UTILITIES
+### ------------------------------------------------------------
+
+# Make some apps float by default (adjust as needed)
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="gnome-calculator"] floating enable
+
+### ------------------------------------------------------------
+###  MISC
+### ------------------------------------------------------------
+
+# Focus follows mouse? Uncomment if you like that behavior
+# focus_follows_mouse yes
+
+# Mouse warps to focus? (Can be handy on multi-monitor)
+# mouse_warping container
